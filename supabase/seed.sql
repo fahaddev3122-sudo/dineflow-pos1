@@ -1,0 +1,5 @@
+-- Reference data (roles, permissions, plans) is installed by migration 0004.
+-- FIRST SUPER ADMIN: 1) register normally in the app and confirm your email
+-- 2) replace the address below, remove the comment marks and run it in the Supabase SQL Editor.
+-- insert into public.platform_admins(user_id)
+-- select id from public.profiles where email = 'you@example.com';
