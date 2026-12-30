@@ -1,4 +1,4 @@
-import { CloudOff, RefreshCw, Smartphone } from 'lucide-react';
+import { ArrowRight, BarChart3, Boxes, Check, ChefHat, CloudOff, MonitorSmartphone, ShieldCheck, WifiOff, Zap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Cta, FeatureGrid } from '@/components/layout/marketing';
@@ -13,35 +13,32 @@ const FAQ = [
   ['Can one business see another business data?', 'No. The database enforces separation on every record.'],
   ['Can I use it for a shop instead of a restaurant?', 'Yes. Barcode scanning, weighed items and stock tracking cover grocery and retail.'],
 ];
+const highlights = [
+  { icon: CloudOff, title: 'Offline-ready billing', text: 'Keep taking orders and printing receipts even when your connection drops.' },
+  { icon: ChefHat, title: 'Kitchen workflow', text: 'Send orders to the kitchen with clear status and live updates.' },
+  { icon: Boxes, title: 'Stock control', text: 'Track ingredients, purchases and low-stock alerts in one place.' },
+  { icon: BarChart3, title: 'Clear reporting', text: 'Understand sales, payments, expenses and product performance.' },
+];
 export default function Home() {
-  return (
-    <main>
-      <section className="mx-auto max-w-6xl px-4 pt-16 text-center">
-        <p className="mx-auto w-fit rounded-full border bg-card px-4 py-1 text-xs font-semibold text-accent">Offline-first POS for food and retail</p>
-        <h1 className="rise mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">One Platform.<br /><span className="text-gold">Every Business.</span></h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted">Billing, tables, kitchen, stock and reports for restaurants, cafes, bakeries, grocery and retail.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3"><Button asChild size="lg"><Link href="/register">Start Free Trial</Link></Button><Button asChild size="lg" variant="gold"><Link href="/features">Explore features</Link></Button><Button asChild size="lg" variant="outline"><Link href="/contact">Contact Sales</Link></Button></div>
-        <div className="mt-12 overflow-hidden rounded-3xl border shadow-2xl"><Image src="/images/pos.png" alt="DineFlow POS billing screen with sample products" width={1440} height={900} priority className="w-full" /></div>
-        <p className="mt-2 text-xs text-muted">Screenshots show sample data.</p>
-      </section>
-      <section className="mx-auto max-w-6xl space-y-6 px-4 pt-24"><h2 className="text-3xl font-extrabold">Everything behind the counter</h2><FeatureGrid /></section>
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 pt-24 md:grid-cols-3">
-        <h2 className="text-3xl font-extrabold md:col-span-3">When the internet drops, the queue keeps moving</h2>
-        {[[CloudOff, 'Keep selling', 'The menu and prices are stored on the device.'], [Smartphone, 'Saved locally first', 'Every sale is written to the device before anything is sent.'], [RefreshCw, 'Synced once', 'Each sale carries a unique ID, so retries never create duplicates.']].map(([I, t, d]) => {
-          const Icon = I as typeof CloudOff;
-          return <Card key={t as string}><Icon className="size-6 text-accent" /><h3 className="mt-3 font-bold">{t as string}</h3><p className="text-sm text-muted">{d as string}</p></Card>;
-        })}
-      </section>
-      <section className="mx-auto max-w-6xl space-y-6 px-4 pt-24"><h2 className="text-3xl font-extrabold">See your day clearly</h2>
-        <div className="grid gap-4 md:grid-cols-2">{[['/images/dashboard.png', 'Dashboard'], ['/images/kitchen.png', 'Kitchen display']].map(([src, alt]) => <Image key={src} src={src} alt={`${alt} with sample data`} width={1440} height={900} className="rounded-2xl border shadow-lg" />)}</div></section>
-      <section className="mx-auto max-w-6xl space-y-6 px-4 pt-24"><h2 className="text-3xl font-extrabold">Simple pricing</h2><PricingCards /></section>
-      <section className="mx-auto max-w-6xl space-y-4 px-4 pt-24">
-        <h2 className="text-3xl font-extrabold">What owners might say</h2>
-        <p className="text-sm font-semibold text-warn">Sample content: these are illustrations, not real customers. Replace them with genuine reviews.</p>
-        <div className="grid gap-4 md:grid-cols-3">{[['The cashier kept billing through a long outage.', 'Sample cafe owner'], ['The kitchen stopped losing paper slips.', 'Sample restaurant manager'], ['Stock counts finally match the shelf.', 'Sample grocery owner']].map(([t, w]) => <Card key={w}><p>“{t}”</p><p className="mt-3 text-xs font-semibold uppercase text-muted">{w}</p></Card>)}</div>
-      </section>
-      <section className="mx-auto max-w-3xl space-y-3 px-4 pt-24"><h2 className="text-3xl font-extrabold">Questions</h2>{FAQ.map(([q, a]) => <details key={q} className="rounded-2xl border bg-card p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-sm text-muted">{a}</p></details>)}</section>
-      <div className="mx-auto max-w-6xl px-4 pt-24"><Cta /></div>
-    </main>
-  );
+ return <main className="overflow-hidden">
+  <section className="hero-glow marketing-grid relative px-4 pb-16 pt-16 sm:pb-24 sm:pt-24">
+   <div className="relative mx-auto max-w-6xl text-center">
+    <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#d9e5dc] bg-white/85 px-4 py-2 text-xs font-bold uppercase tracking-[.13em] text-[#17634d] shadow-sm"><span className="size-2 rounded-full bg-[#37a779]"/> Smart POS · Restaurant · Retail</div>
+    <h1 className="marketing-hero-title rise mx-auto mt-7 max-w-5xl text-6xl font-extrabold leading-[1.04] tracking-tight sm:text-7xl lg:text-[5.6rem]">Run your business.<br/><span className="text-[#b18b4c]">Not the paperwork.</span></h1>
+    <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted sm:text-xl sm:leading-8">A smarter point of sale for restaurants, cafés, bakeries and retail. Take orders, manage stock, track performance and keep billing moving.</p>
+    <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Button asChild size="lg" className="h-12 px-7 text-sm"><Link href="/register">Get started <ArrowRight className="ml-2 size-4"/></Link></Button><Button asChild size="lg" variant="outline" className="h-12 bg-white/80 px-7"><Link href="/features">Explore platform</Link></Button></div>
+    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted"><span className="inline-flex items-center gap-1.5"><Check className="size-4 text-[#25815a]"/> Offline-first sales</span><span className="inline-flex items-center gap-1.5"><Check className="size-4 text-[#25815a]"/> Multi-branch ready</span><span className="inline-flex items-center gap-1.5"><Check className="size-4 text-[#25815a]"/> Works across devices</span></div>
+    <div className="relative mx-auto mt-14 max-w-5xl rounded-[26px] border border-white bg-white/80 p-2 shadow-[0_28px_90px_rgba(18,60,50,.16)] sm:rounded-[34px] sm:p-3"><div className="overflow-hidden rounded-[18px] border bg-[#f7f9f7]"><Image src="/images/pos.png" alt="DineFlow POS billing interface" width={1440} height={900} priority className="h-auto w-full"/></div><div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-2xl border bg-white p-3 text-left shadow-xl sm:flex"><span className="rounded-xl bg-[#e8f3ed] p-2 text-[#17634d]"><WifiOff className="size-5"/></span><span><b className="block text-xs text-[#17231f]">Offline mode ready</b><small className="text-slate-500">Keep serving without interruption</small></span></div></div>
+    <p className="mt-7 text-xs text-muted">Product preview · Screenshots use sample data</p>
+   </div>
+  </section>
+  <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20"><div className="mx-auto mb-10 max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9b7944]">Everything in sync</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">One workspace. Every moving part.</h2><p className="mt-3 text-muted">Give your team the tools to serve faster and give owners a clearer view of the business.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{highlights.map(({icon:Icon,title,text})=><Card key={title} className="group border-transparent p-6 shadow-[0_8px_28px_rgba(18,60,50,.06)] transition duration-300 hover:-translate-y-1 hover:border-[#d5b477]/60"><span className="inline-flex rounded-2xl bg-[#eaf2ed] p-3 text-[#17634d]"><Icon className="size-6"/></span><h3 className="mt-5 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{text}</p></Card>)}</div></section>
+  <section className="bg-[#102f26] px-4 py-16 text-white sm:py-20"><div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#d5b477]">Built for real-world service</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">The internet can pause.<br/><span className="text-[#d5b477]">Your counter doesn’t.</span></h2><p className="mt-4 max-w-xl leading-7 text-white/65">Sales are saved on the device first. When the connection returns, queued transactions can sync to the cloud.</p><div className="mt-7 space-y-3">{['Take orders and record payments','Print customer receipts','Sync queued sales when you reconnect'].map(x=><p key={x} className="flex items-center gap-3 text-sm"><span className="rounded-full bg-white/10 p-1"><Check className="size-4 text-[#d5b477]"/></span>{x}</p>)}</div><Button asChild variant="gold" size="lg" className="mt-8"><Link href="/features">See how it works <ArrowRight className="ml-2 size-4"/></Link></Button></div><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-3xl border border-white/10 bg-white/[.06] p-6"><CloudOff className="size-8 text-[#d5b477]"/><h3 className="mt-5 text-lg font-bold">Local-first</h3><p className="mt-2 text-sm leading-6 text-white/60">The active device can continue core billing workflows offline.</p></div><div className="rounded-3xl border border-white/10 bg-white/[.06] p-6 sm:mt-12"><RefreshCwIcon/><h3 className="mt-5 text-lg font-bold">Cloud sync</h3><p className="mt-2 text-sm leading-6 text-white/60">Queued records are sent when a connection becomes available.</p></div><div className="rounded-3xl border border-white/10 bg-white/[.06] p-6"><ShieldCheck className="size-8 text-[#d5b477]"/><h3 className="mt-5 text-lg font-bold">Access control</h3><p className="mt-2 text-sm leading-6 text-white/60">Role permissions help keep each team focused.</p></div><div className="rounded-3xl border border-white/10 bg-white/[.06] p-6 sm:mt-12"><MonitorSmartphone className="size-8 text-[#d5b477]"/><h3 className="mt-5 text-lg font-bold">Flexible devices</h3><p className="mt-2 text-sm leading-6 text-white/60">Use supported desktop, tablet and touch-screen browsers.</p></div></div></div></section>
+  <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9b7944]">A closer look</p><h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Your whole operation, at a glance.</h2></div><Link href="/features" className="inline-flex items-center gap-2 text-sm font-bold text-accent">Explore features <ArrowRight className="size-4"/></Link></div><div className="grid gap-5 lg:grid-cols-2"><div className="overflow-hidden rounded-3xl border bg-white p-2 shadow-lg"><Image src="/images/dashboard.png" alt="DineFlow sales dashboard preview" width={1440} height={900} className="w-full rounded-2xl"/><div className="p-4"><h3 className="font-bold">Owner dashboard</h3><p className="mt-1 text-sm text-muted">Sales, payment mix and business performance.</p></div></div><div className="overflow-hidden rounded-3xl border bg-white p-2 shadow-lg"><Image src="/images/kitchen.png" alt="DineFlow kitchen display preview" width={1440} height={900} className="w-full rounded-2xl"/><div className="p-4"><h3 className="font-bold">Kitchen display</h3><p className="mt-1 text-sm text-muted">Keep incoming orders clear for the kitchen team.</p></div></div></div></section>
+  <section className="bg-[#edf3ef] px-4 py-16 sm:py-20"><div className="mx-auto max-w-6xl space-y-8"><div className="mx-auto max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9b7944]">Platform features</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">More control. Less complexity.</h2></div><FeatureGrid/></div></section>
+  <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9b7944]">Straightforward plans</p><h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Choose the way you grow.</h2></div><PricingCards/></section>
+  <section className="mx-auto max-w-3xl space-y-4 px-4 py-12"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9b7944]">Need to know</p><h2 className="mt-3 text-3xl font-extrabold">Frequently asked questions</h2></div>{FAQ.map(([q,a])=><details key={q} className="group rounded-2xl border bg-card p-5 shadow-sm"><summary className="cursor-pointer list-none pr-6 font-bold marker:content-none">{q}<span className="float-right text-accent transition group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-6 text-muted">{a}</p></details>)}</section>
+  <div className="mx-auto max-w-6xl px-4 pb-20 pt-8"><Cta/></div>
+ </main>;
 }
+function RefreshCwIcon(){return <Zap className="size-8 text-[#d5b477]"/>}

@@ -37,7 +37,7 @@ function Shell({ children }: { children: ReactNode }) {
   const nav = (
     <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
       {NAV.filter(([, , , perm, mod]) => (!perm || app.can(perm)) && (!mod || app.business.modules.includes(mod))).map(([href, label, Icon]) => {
-        const cls = cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition', path === href ? 'bg-white/12 text-white' : 'text-white/65 hover:bg-white/8 hover:text-white');
+        const cls = cn('group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold tracking-[.005em] transition-all duration-200', path === href ? 'bg-white/[.13] text-white shadow-inner' : 'text-white/65 hover:bg-white/[.07] hover:text-white');
         const body = <><Icon className={cn('size-[18px]', path === href && 'text-gold')} />{label}
           {href === '/sync' && waiting > 0 && <span className="ml-auto rounded-full bg-gold px-2 text-xs font-bold text-[#18211F]">{waiting}</span>}</>;
         // a full page load lets the service worker answer while offline
@@ -51,7 +51,7 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen lg:pl-60 print:pl-0">
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} />}
-      <aside className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-60 flex-col bg-[#0F2F27] transition-transform lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
+      <aside className={cn('no-print fixed inset-y-0 left-0 z-40 flex w-[min(82vw,272px)] flex-col border-r border-white/10 bg-[linear-gradient(160deg,#123c32_0%,#0d2b23_100%)] shadow-2xl transition-transform duration-300 lg:w-60 lg:shadow-none lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
         <div className="flex h-16 items-center justify-between px-4"><Logo light /><button className="text-white lg:hidden" aria-label="Close menu" onClick={() => setOpen(false)}><X /></button></div>
         {nav}
         <div className="border-t border-white/10 p-3 text-white">
@@ -78,7 +78,7 @@ function Shell({ children }: { children: ReactNode }) {
           {app.business.status === 'suspended' ? 'This account is suspended.' : 'Your subscription has expired.'} Contact DineFlow to renew. Your data is kept.
         </div>
       )}
-      <main key={app.branch.id} className="mx-auto max-w-[1500px] space-y-5 p-4 lg:p-6">{children}</main>
+      <main key={app.branch.id} className="app-page mx-auto max-w-[1500px] space-y-5 p-4 sm:p-5 lg:p-7">{children}</main>
     </div>
   );
 }
