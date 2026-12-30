@@ -40,3 +40,7 @@ public/sw.js     service worker        tests/          unit and database tests
 ```
 ## Security model
 Data isolation is enforced by PostgreSQL Row Level Security. Money and stock can only change through database functions that re-check role, branch, subscription and totals. `proxy.ts` only redirects visitors who are not signed in.
+
+
+## Pakistan pricing refresh
+The public plans are Starter (PKR 1,000/month), Professional (PKR 1,750/month), and Business (PKR 2,500/month). Existing plan codes are retained for compatibility. When updating an existing Supabase project, apply `supabase/migrations/0006_affordable_pricing.sql` in the Supabase SQL Editor so the database-backed pricing cards show the new amounts. The migration updates plan catalogue prices and limits; it does not change existing customer payment records.
