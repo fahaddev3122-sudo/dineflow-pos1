@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { default: 'DineFlow POS — One Platform. Every Business.', template: '%s · DineFlow POS' },
   description: 'Offline-first point of sale for restaurants, cafes, bakeries, grocery and retail.',
   manifest: '/manifest.json',
-  icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], shortcut: '/favicon.svg', apple: '/icons/icon-192.png' },
 };
 export const viewport: Viewport = { themeColor: '#123C32', width: 'device-width', initialScale: 1 };
 
