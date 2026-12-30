@@ -101,3 +101,43 @@ aside nav a[aria-current="page"]::before { position:absolute;left:0;top:25%;heig
 .showcase-card:hover .showcase-icon { transform:rotate(-7deg) scale(1.06); background:#E1EDE3; }
 button, a { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion:reduce) { .brand-mark,.showcase-card,.showcase-icon { animation:none!important; transition:none!important; } }
+
+
+/* Refined premium surfaces — shared by marketing, dashboard and POS */
+:root { --surface-shadow: 0 14px 40px rgba(17,48,37,.065); }
+body { background-image: radial-gradient(ellipse at 92% 0%, rgba(198,166,107,.055), transparent 32%); }
+header.sticky { box-shadow: 0 8px 28px rgba(18,48,37,.045); }
+aside { box-shadow: 12px 0 38px rgba(5,25,19,.12); }
+main .rounded-2xl.border.bg-card, main .rounded-2xl.border {
+  border-radius: 19px;
+  box-shadow: 0 8px 26px rgba(17,48,37,.035);
+}
+main .rounded-2xl.border.bg-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(17,48,37,.075);
+}
+main .rounded-2xl.border.bg-card { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+main button, main a { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+main button:active, main a:active { transform: translateY(1px); }
+.pricing-card, .pricing-featured {
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px !important;
+  padding: 25px !important;
+  background: linear-gradient(155deg,#fff 0%,#FAFCFA 100%);
+  box-shadow: 0 16px 42px rgba(18,60,50,.07);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pricing-card:hover, .pricing-featured:hover { transform: translateY(-5px); box-shadow: 0 24px 55px rgba(18,60,50,.12); }
+.pricing-featured { background: linear-gradient(155deg,#123C32 0%,#174C3B 100%); color:#fff; }
+.pricing-featured p, .pricing-featured li, .pricing-featured span { color:rgba(255,255,255,.72); }
+.pricing-featured svg { color:#D9BC7E; }
+.pricing-featured a { background:#D9BC7E; color:#17382D; border-color:#D9BC7E; }
+.pricing-featured a:hover { background:#E8D29F; }
+@media (max-width:640px) {
+  .pricing-card,.pricing-featured { padding:20px !important; border-radius:21px !important; }
+  main { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion:reduce) {
+  main .rounded-2xl.border.bg-card,.pricing-card,.pricing-featured { transition:none!important; transform:none!important; }
+}

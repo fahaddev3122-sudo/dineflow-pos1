@@ -8,9 +8,9 @@ import { formatMoney } from '@/lib/utils/money';
 
 interface Plan { code: string; name: string; description: string; monthly_price_minor: number; yearly_price_minor: number; trial_days: number; max_branches: number; max_devices: number; max_users: number; features: string[] }
 const DEFAULTS: Plan[] = [
-  { code: 'starter', name: 'Starter', description: 'Single branch, basic POS and reports', monthly_price_minor: 250000, yearly_price_minor: 2500000, trial_days: 14, max_branches: 1, max_devices: 2, max_users: 3, features: ['pos', 'reports'] },
-  { code: 'professional', name: 'Professional', description: 'Inventory, employees and multiple devices', monthly_price_minor: 600000, yearly_price_minor: 6000000, trial_days: 14, max_branches: 1, max_devices: 8, max_users: 25, features: ['pos', 'reports', 'inventory', 'employees', 'advanced_pos'] },
-  { code: 'enterprise', name: 'Enterprise', description: 'Multiple branches, advanced permissions, priority support', monthly_price_minor: 1500000, yearly_price_minor: 15000000, trial_days: 14, max_branches: 25, max_devices: 100, max_users: 500, features: ['pos', 'reports', 'inventory', 'employees', 'advanced_pos', 'multi_branch', 'advanced_analytics', 'advanced_permissions', 'priority_support'] },
+  { code: 'starter', name: 'Starter', description: 'Single branch, basic POS and reports', monthly_price_minor: 100000, yearly_price_minor: 1000000, trial_days: 14, max_branches: 1, max_devices: 2, max_users: 3, features: ['pos', 'reports'] },
+  { code: 'professional', name: 'Professional', description: 'Inventory, employees and multiple devices', monthly_price_minor: 175000, yearly_price_minor: 1750000, trial_days: 14, max_branches: 1, max_devices: 8, max_users: 25, features: ['pos', 'reports', 'inventory', 'employees', 'advanced_pos'] },
+  { code: 'enterprise', name: 'Business', description: 'For growing teams and multi-branch operations', monthly_price_minor: 250000, yearly_price_minor: 2500000, trial_days: 14, max_branches: 25, max_devices: 100, max_users: 500, features: ['pos', 'reports', 'inventory', 'employees', 'advanced_pos', 'multi_branch', 'advanced_analytics', 'advanced_permissions', 'priority_support'] },
 ];
 /** Shows the prices set in the Super Admin panel; built-in defaults until Supabase is connected. */
 export async function PricingCards() {
@@ -22,7 +22,7 @@ export async function PricingCards() {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       {plans.map((p) => (
-        <Card key={p.code} className={p.code === 'professional' ? 'border-2 border-gold' : ''}>
+        <Card key={p.code} className={p.code === 'professional' ? 'pricing-featured border-2 border-gold' : 'pricing-card'}>
           <h3 className="text-lg font-bold">{p.name}</h3><p className="text-sm text-muted">{p.description}</p>
           <p className="mt-4 font-display text-3xl font-extrabold">{formatMoney(p.monthly_price_minor)}<span className="text-sm font-medium text-muted">/month</span></p>
           <p className="text-sm text-muted">or {formatMoney(p.yearly_price_minor)} per year · {p.trial_days}-day free trial</p>
